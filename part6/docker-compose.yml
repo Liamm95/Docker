@@ -1,0 +1,24 @@
+services:
+  fastcgi-server:
+    image: myfastcgi:1.0
+    container_name: fastcgi
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  nginx-proxy:
+    image: nginx:latest
+    container_name: nginx-proxy
+    depends_on:
+      - fastcgi-server
+    ports:
+      - "81:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
