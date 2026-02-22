@@ -1,6 +1,0 @@
-{
-	"files.associations": {
-		"fcgi_stdio.h": "c",
-		"stdio.h": "c"
-	}
-}
